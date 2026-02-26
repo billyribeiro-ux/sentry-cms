@@ -7,7 +7,7 @@ async fn main() -> anyhow::Result<()> {
     let config = Config::from_env()?;
 
     // Initialize telemetry (tracing/logging)
-    let _guard = telemetry::init(&config);
+    telemetry::init(&config);
 
     info!(
         "Starting Sentry Rust API server on {}:{}",

@@ -21,6 +21,7 @@ pub struct PaginatedResponse<T> {
 #[derive(Debug, Clone, Serialize)]
 pub struct PaginationInfo {
     pub limit: i64,
+    #[serde(default)]
     pub offset: i64,
     pub total: i64,
     pub has_more: bool,
@@ -28,7 +29,7 @@ pub struct PaginationInfo {
 
 impl<T> PaginatedResponse<T> {
     pub fn new(data: Vec<T>, limit: i64, offset: i64, total: i64) -> Self {
-        let has_more = offset + data.len() as i64 < total;
+        let has_more = offset + (data.len() as i64) < total;
         Self {
             data,
             pagination: PaginationInfo {

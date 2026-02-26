@@ -30,7 +30,7 @@ pub fn calculate_event_hash(event: &Value) -> String {
                     hasher.update(func.as_bytes());
                 }
                 if let Some(lineno) = frame.get("lineno").and_then(|l| l.as_i64()) {
-                    hasher.update(&lineno.to_le_bytes());
+                    hasher.update(lineno.to_le_bytes());
                 }
             }
         }

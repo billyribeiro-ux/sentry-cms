@@ -137,7 +137,7 @@ pub async fn store(
         .map_err(|e| AppError::BadRequest(format!("Invalid JSON: {}", e)))?;
 
     // Verify project exists
-    let project = Project::find_by_id(&state.db_pool, project_id)
+    let _project = Project::find_by_id(&state.db_pool, project_id)
         .await?
         .ok_or_else(|| AppError::NotFound(format!("Project {} not found", project_id)))?;
 

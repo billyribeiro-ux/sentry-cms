@@ -6,8 +6,7 @@ use axum::{
 use std::sync::Arc;
 
 use crate::{
-    auth::{validate_token, Claims},
-    config::Config,
+    auth::validate_token,
     error::{AppError, Result},
     AppState,
 };
@@ -71,16 +70,13 @@ pub async fn optional_auth_middleware(
 
     let auth_user = auth_header
         .and_then(|header| {
-            if header.starts_with("Bearer ") {
-                let token = &header[7..];
+            header.strip_prefix("Bearer ").and_then(|token| {
                 validate_token(token, &state.config.auth).ok().map(|claims| AuthUser {
                     user_id: claims.sub,
                     scopes: claims.scopes,
                     is_superuser: claims.is_superuser,
                 })
-            } else {
-                None
-            }
+            })
         });
 
     // Add user to request extensions if present

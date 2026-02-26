@@ -57,28 +57,32 @@ impl Scope {
             Scope::UserAdmin => "user:admin",
         }
     }
+}
 
-    pub fn from_str(s: &str) -> Option<Self> {
+impl std::str::FromStr for Scope {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "org:read" => Some(Scope::OrgRead),
-            "org:write" => Some(Scope::OrgWrite),
-            "org:admin" => Some(Scope::OrgAdmin),
-            "project:read" => Some(Scope::ProjectRead),
-            "project:write" => Some(Scope::ProjectWrite),
-            "project:admin" => Some(Scope::ProjectAdmin),
-            "team:read" => Some(Scope::TeamRead),
-            "team:write" => Some(Scope::TeamWrite),
-            "team:admin" => Some(Scope::TeamAdmin),
-            "event:read" => Some(Scope::EventRead),
-            "event:write" => Some(Scope::EventWrite),
-            "event:admin" => Some(Scope::EventAdmin),
-            "member:read" => Some(Scope::MemberRead),
-            "member:write" => Some(Scope::MemberWrite),
-            "member:admin" => Some(Scope::MemberAdmin),
-            "user:read" => Some(Scope::UserRead),
-            "user:write" => Some(Scope::UserWrite),
-            "user:admin" => Some(Scope::UserAdmin),
-            _ => None,
+            "org:read" => Ok(Scope::OrgRead),
+            "org:write" => Ok(Scope::OrgWrite),
+            "org:admin" => Ok(Scope::OrgAdmin),
+            "project:read" => Ok(Scope::ProjectRead),
+            "project:write" => Ok(Scope::ProjectWrite),
+            "project:admin" => Ok(Scope::ProjectAdmin),
+            "team:read" => Ok(Scope::TeamRead),
+            "team:write" => Ok(Scope::TeamWrite),
+            "team:admin" => Ok(Scope::TeamAdmin),
+            "event:read" => Ok(Scope::EventRead),
+            "event:write" => Ok(Scope::EventWrite),
+            "event:admin" => Ok(Scope::EventAdmin),
+            "member:read" => Ok(Scope::MemberRead),
+            "member:write" => Ok(Scope::MemberWrite),
+            "member:admin" => Ok(Scope::MemberAdmin),
+            "user:read" => Ok(Scope::UserRead),
+            "user:write" => Ok(Scope::UserWrite),
+            "user:admin" => Ok(Scope::UserAdmin),
+            _ => Err(()),
         }
     }
 }

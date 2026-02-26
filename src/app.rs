@@ -1,7 +1,4 @@
-use axum::{
-    routing::{get, post, put},
-    Router,
-};
+use axum::Router;
 use std::sync::Arc;
 use tower::ServiceBuilder;
 use tower_http::{
@@ -11,8 +8,6 @@ use tower_http::{
 };
 
 use crate::{config::Config, AppState};
-
-pub mod api;
 
 pub struct App {
     pub router: Router,
@@ -24,7 +19,7 @@ pub async fn build(config: Config) -> anyhow::Result<App> {
     let shared_state = Arc::new(state);
 
     // Build API router
-    let api_router = api::v0::routes();
+    let api_router = crate::api::v0::routes();
 
     // Main router with middleware - order matters: middleware layers are applied in reverse
     let router = api_router
